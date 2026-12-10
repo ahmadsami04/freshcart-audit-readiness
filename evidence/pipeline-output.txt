@@ -1,0 +1,82 @@
+============================================================
+FRESHCART SECURITY DETECTION PIPELINE
+============================================================
+
+STAGE 1: LOG GENERATION
+FRESHCART SIMULATED LOG GENERATOR
+=============================================
+[GENERATED] auth.log: 10 records
+[GENERATED] access.log: 15 records
+=============================================
+Sample log generation completed.
+All records are fictional laboratory data.
+
+STAGE 2: LOG PARSING
+Authentication records: 10
+Web access records: 15
+Total parsed records: 25
+Rejected lines: 0
+
+STAGE 3: SECURITY DETECTION
+
+============================================================
+ALERT 1: FAILED_LOGIN_BURST
+============================================================
+Severity: HIGH
+Source IP: 198.51.100.25
+Timestamp: 2026-12-10T11:02:00+00:00
+Description: Repeated failed authentication attempts from the same source IP.
+Triggering events: 5
+
+Original triggering log lines:
+  2026-12-10T11:00:00+00:00 freshcart sshd[2000]: Failed password for admin from 198.51.100.25 port 52000 ssh2
+  2026-12-10T11:00:30+00:00 freshcart sshd[2001]: Failed password for admin from 198.51.100.25 port 52001 ssh2
+  2026-12-10T11:01:00+00:00 freshcart sshd[2002]: Failed password for admin from 198.51.100.25 port 52002 ssh2
+  2026-12-10T11:01:30+00:00 freshcart sshd[2003]: Failed password for admin from 198.51.100.25 port 52003 ssh2
+  2026-12-10T11:02:00+00:00 freshcart sshd[2004]: Failed password for admin from 198.51.100.25 port 52004 ssh2
+
+============================================================
+ALERT 2: HTTP_404_SCANNING
+============================================================
+Severity: MEDIUM
+Source IP: 198.51.100.40
+Timestamp: 2026-12-10T12:00:36+00:00
+Description: Repeated requests for nonexistent web resources from the same source IP.
+Triggering events: 10
+
+Original triggering log lines:
+  198.51.100.40 - - [10/Dec/2026:12:00:00 +0000] "GET /unknown-page-1 HTTP/1.1" 404 128
+  198.51.100.40 - - [10/Dec/2026:12:00:04 +0000] "GET /unknown-page-2 HTTP/1.1" 404 128
+  198.51.100.40 - - [10/Dec/2026:12:00:08 +0000] "GET /unknown-page-3 HTTP/1.1" 404 128
+  198.51.100.40 - - [10/Dec/2026:12:00:12 +0000] "GET /unknown-page-4 HTTP/1.1" 404 128
+  198.51.100.40 - - [10/Dec/2026:12:00:16 +0000] "GET /unknown-page-5 HTTP/1.1" 404 128
+  198.51.100.40 - - [10/Dec/2026:12:00:20 +0000] "GET /unknown-page-6 HTTP/1.1" 404 128
+  198.51.100.40 - - [10/Dec/2026:12:00:24 +0000] "GET /unknown-page-7 HTTP/1.1" 404 128
+  198.51.100.40 - - [10/Dec/2026:12:00:28 +0000] "GET /unknown-page-8 HTTP/1.1" 404 128
+  198.51.100.40 - - [10/Dec/2026:12:00:32 +0000] "GET /unknown-page-9 HTTP/1.1" 404 128
+  198.51.100.40 - - [10/Dec/2026:12:00:36 +0000] "GET /unknown-page-10 HTTP/1.1" 404 128
+
+============================================================
+ALERT 3: OFF_HOURS_ADMIN_ACCESS
+============================================================
+Severity: HIGH
+Source IP: 203.0.113.50
+Timestamp: 2026-12-10T23:30:00+00:00
+Description: Successful administrative login outside authorized UTC working hours.
+Triggering events: 1
+
+Original triggering log lines:
+  2026-12-10T23:30:00+00:00 freshcart sshd[3001]: Accepted password for admin from 203.0.113.50 port 53001 ssh2
+
+============================================================
+PIPELINE EXECUTION SUMMARY
+============================================================
+Total parsed records: 25
+Rejected log lines: 0
+Detection rules executed: 3
+Total alerts: 3
+High severity alerts: 2
+Medium severity alerts: 1
+
+All records are simulated laboratory data.
+PIPELINE COMPLETED SUCCESSFULLY
