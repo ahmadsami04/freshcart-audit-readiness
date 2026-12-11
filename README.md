@@ -1,18 +1,18 @@
 # FreshCart Grocers - Audit Readiness Capstone
 
-## Project Overview
+## 1. Project Overview
 
 This project is part of the Ezitech Cybersecurity Internship.
 
 FreshCart Grocers is a fictional grocery retailer preparing
-for its first ISO/IEC 27001 certification audit.
+for an information security audit.
 
-## Task 1 - Security Log Lab and Detection Pipeline
+Task 1 establishes a repeatable security monitoring laboratory
+that generates simulated authentication and web access logs,
+normalizes records, detects suspicious activity and preserves
+the original triggering evidence.
 
-This task develops a repeatable security monitoring laboratory
-using Ubuntu WSL2 and Python.
-
-## Development Environment
+## 2. Development Environment
 
 - Ubuntu 24.04 LTS (WSL2)
 - Python 3.12.3
@@ -20,9 +20,42 @@ using Ubuntu WSL2 and Python.
 - Visual Studio Code
 - Git and GitHub
 
-## Environment Setup
+## 3. Project Structure
 
-Run the following commands inside Ubuntu:
+```text
+freshcart-audit-readiness/
+├── evidence/
+│   ├── pipeline-output.txt
+│   └── test-results.txt
+├── logs/
+│   ├── auth.log
+│   └── access.log
+├── scripts/
+│   ├── generate_logs.py
+│   ├── parser.py
+│   ├── detection_rules.py
+│   └── run_pipeline.py
+├── tests/
+│   ├── test_parser.py
+│   └── test_detection_rules.py
+├── .gitignore
+├── requirements.txt
+└── README.md
+```
+
+## 4. Installation and Setup
+
+Use Ubuntu or Ubuntu running under WSL2.
+
+Install the required system packages:
+
+```bash
+sudo apt update
+sudo apt install -y python3 python3-venv python3-pip git
+```
+
+From the project directory, create and activate
+a Python virtual environment:
 
 ```bash
 python3 -m venv .venv
@@ -30,39 +63,64 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-## Generate Sample Logs
+## 5. Generate Sample Logs
 
 ```bash
 python scripts/generate_logs.py
 ```
 
-## Run the Log Parser
+The generator creates:
+
+- 10 simulated authentication records.
+- 15 simulated web access records.
+- 25 total log records.
+
+The dataset includes normal activity and three
+simulated suspicious activity scenarios.
+
+## 6. Run the Log Parser
 
 ```bash
 python scripts/parser.py
 ```
 
-## Run the Complete Detection Pipeline
+The parser extracts timestamps, source IP addresses,
+usernames, authentication results, request paths and
+HTTP status codes.
+
+Timestamps are normalized to UTC. Invalid records
+are counted, and original log lines are preserved.
+
+## 7. Run the Complete Pipeline
 
 ```bash
 python scripts/run_pipeline.py
 ```
 
-This command generates sample logs, parses the records,
-executes the detection rules and displays security alerts
-with their original triggering log lines.
+This single command:
 
-## Detection Rules
+1. Generates simulated logs.
+2. Parses authentication and web access records.
+3. Executes all three detection rules.
+4. Displays security alerts.
+5. Prints the original triggering log lines.
+6. Displays an execution summary.
 
-| Rule                   | Threshold                                      | Severity |
-| ---------------------- | ---------------------------------------------- | -------- |
-| Failed-login burst     | 5 failures within 5 minutes per IP             | High     |
-| HTTP 404 scanning      | 10 HTTP 404 responses within 1 minute per IP   | Medium   |
-| Off-hours admin access | Successful admin login outside 08:00-18:00 UTC | High     |
+The pipeline returns exit code 0 on successful processing
+and exit code 1 when parsing errors are detected.
 
-These thresholds are defined for the simulated laboratory.
+## 8. Detection Rules
 
-## Initial Pipeline Results
+| Rule                   | Detection Condition                                             | Severity |
+| ---------------------- | --------------------------------------------------------------- | -------- |
+| FAILED_LOGIN_BURST     | At least 5 failed logins from the same IP within 5 minutes      | High     |
+| HTTP_404_SCANNING      | At least 10 HTTP 404 responses from the same IP within 1 minute | Medium   |
+| OFF_HOURS_ADMIN_ACCESS | Successful admin login outside 08:00-18:00 UTC                  | High     |
+
+These thresholds and severity classifications are
+laboratory assumptions, not universal security standards.
+
+## 9. Actual Pipeline Results
 
 | Metric                    | Result |
 | ------------------------- | -----: |
@@ -76,17 +134,134 @@ These thresholds are defined for the simulated laboratory.
 | Medium severity alerts    |      1 |
 | Exit code                 |      0 |
 
-## Automated Testing
+### Detected Events
 
-Independent pytest tests are planned for the parser
-and all three detection rules.
+| Alert                  | Source IP     | Triggering Records |
+| ---------------------- | ------------- | -----------------: |
+| Failed-login burst     | 198.51.100.25 |                  5 |
+| HTTP 404 scanning      | 198.51.100.40 |                 10 |
+| Off-hours admin access | 203.0.113.50  |                  1 |
 
-## Disclaimer
+Burst alerts preserve the records that initially
+reach the configured detection threshold.
 
-All logs, usernames, IP addresses and security scenarios
-are simulated laboratory data.
+The complete execution output, including the exact
+triggering log lines, is available here:
 
-No real people, production systems or confidential
-information are involved.
+[Pipeline Execution Evidence](evidence/pipeline-output.txt)
 
-This project does not represent formal ISO 27001 certification.
+## 10. Automated Testing
+
+Run all automated tests:
+
+```bash
+python -m pytest tests/ -v
+```
+
+Run parser tests independently:
+
+```bash
+python -m pytest tests/test_parser.py -v
+```
+
+Run detection rule tests independently:
+
+```bash
+python -m pytest tests/test_detection_rules.py -v
+```
+
+### Test Coverage
+
+| Test Category               | Passed |
+| --------------------------- | -----: |
+| Log parser                  |     18 |
+| Failed-login detection      |      9 |
+| HTTP 404 scanning detection |      7 |
+| Off-hours admin detection   |      9 |
+| Combined detection engine   |      2 |
+| Total                       |     45 |
+
+### Actual Test Output
+
+Recorded on 11 December 2026:
+
+```text
+45 passed in 0.04s
+```
+
+Exit code: 0
+
+All 45 automated tests passed locally in Ubuntu WSL2.
+
+Tests cover valid and malformed records, invalid IP
+addresses, timezone normalization, threshold boundaries,
+events outside detection windows, different source IPs,
+normal activity, duplicate alert prevention and combined
+rule execution.
+
+The tests use independent simulated inputs rather than
+relying exclusively on the generated sample logs.
+
+[Complete Automated Test Results](evidence/test-results.txt)
+
+## 11. Reproduce Execution Evidence
+
+```bash
+python scripts/run_pipeline.py > evidence/pipeline-output.txt
+python -m pytest tests/ -v > evidence/test-results.txt
+```
+
+Test execution times may vary between runs.
+
+## 12. Security and Business Relevance
+
+The failed-login rule helps identify potential
+unauthorized account access attempts.
+
+The HTTP 404 rule helps identify possible reconnaissance
+against web application resources.
+
+The off-hours administrative access rule helps identify
+unusual privileged account activity.
+
+These alerts support investigation and evidence collection.
+An alert does not independently establish that an attack
+or security incident has occurred.
+
+## 13. Limitations
+
+- All records are generated laboratory data.
+- The parser supports the defined simulated log formats.
+- Detection thresholds require validation before production use.
+- Distributed or low-frequency attacks may evade these rules.
+- Legitimate activity may trigger false-positive alerts.
+- Administrator detection uses the simulated admin username.
+- Working hours are defined in UTC for this laboratory.
+- Continuous monitoring, external alert delivery and
+  production system integration are outside Task 1 scope.
+- Automated tests demonstrate laboratory behavior,
+  not production control effectiveness.
+
+## 14. Task 1 Completion Summary
+
+| Deliverable                | Status    |
+| -------------------------- | --------- |
+| Ubuntu security laboratory | Completed |
+| Simulated log generation   | Completed |
+| Structured log parser      | Completed |
+| Three detection rules      | Completed |
+| Single-command pipeline    | Completed |
+| Automated parser tests     | Completed |
+| Automated detection tests  | Completed |
+| Execution evidence         | Completed |
+| Reproduction documentation | Completed |
+
+## 15. Disclaimer
+
+FreshCart Grocers is a fictional educational case study.
+
+All usernames, IP addresses, logs and security scenarios
+are simulated. No real people, production systems or
+confidential information are involved.
+
+This project does not establish formal ISO 27001 certification.
