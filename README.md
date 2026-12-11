@@ -111,14 +111,19 @@ and exit code 1 when parsing errors are detected.
 
 ## 8. Detection Rules
 
-| Rule                   | Detection Condition                                             | Severity |
-| ---------------------- | --------------------------------------------------------------- | -------- |
-| FAILED_LOGIN_BURST     | At least 5 failed logins from the same IP within 5 minutes      | High     |
-| HTTP_404_SCANNING      | At least 10 HTTP 404 responses from the same IP within 1 minute | Medium   |
-| OFF_HOURS_ADMIN_ACCESS | Successful admin login outside 08:00-18:00 UTC                  | High     |
+| Rule                   | Detection Condition                                                | Severity |
+| ---------------------- | ------------------------------------------------------------------ | -------- |
+| FAILED_LOGIN_BURST     | At least 5 failed logins from the same IP within 5 minutes         | High     |
+| HTTP_404_SCANNING      | At least 10 HTTP 404 responses from the same IP within 1 minute    | Medium   |
+| OFF_HOURS_ADMIN_ACCESS | Successful admin login outside 08:00-18:00 Asia/Karachi local time | High     |
 
 These thresholds and severity classifications are
 laboratory assumptions, not universal security standards.
+
+The parser normalizes timestamps to UTC. The off-hours
+rule converts timestamps to the configured business
+timezone (Asia/Karachi) using Python's zoneinfo module
+before comparing local working hours.
 
 ## 9. Actual Pipeline Results
 
@@ -177,21 +182,21 @@ python -m pytest tests/test_detection_rules.py -v
 | Log parser                  |     18 |
 | Failed-login detection      |      9 |
 | HTTP 404 scanning detection |      7 |
-| Off-hours admin detection   |      9 |
+| Off-hours admin detection   |     10 |
 | Combined detection engine   |      2 |
-| Total                       |     45 |
+| Total                       |     46 |
 
 ### Actual Test Output
 
 Recorded on 11 December 2026:
 
 ```text
-45 passed in 0.04s
+46 passed in 0.04s
 ```
 
 Exit code: 0
 
-All 45 automated tests passed locally in Ubuntu WSL2.
+All 46 automated tests passed locally in Ubuntu WSL2.
 
 Tests cover valid and malformed records, invalid IP
 addresses, timezone normalization, threshold boundaries,
@@ -201,6 +206,11 @@ rule execution.
 
 The tests use independent simulated inputs rather than
 relying exclusively on the generated sample logs.
+
+A dedicated business timezone regression test verifies
+that 06:00 UTC (11:00 Pakistan time) is treated as
+normal working activity, while 13:00 UTC (18:00 Pakistan
+time) correctly triggers an off-hours alert.
 
 [Complete Automated Test Results](evidence/test-results.txt)
 
@@ -236,7 +246,12 @@ or security incident has occurred.
 - Distributed or low-frequency attacks may evade these rules.
 - Legitimate activity may trigger false-positive alerts.
 - Administrator detection uses the simulated admin username.
-- Working hours are defined in UTC for this laboratory.
+- Business working hours are assumed to be 08:00-18:00
+  in the Asia/Karachi timezone. This assumption must
+  be confirmed with the client before production use.
+- Further threshold tuning against realistic benign
+  traffic, including shared NAT scenarios, remains
+  outside the current laboratory scope.
 - Continuous monitoring, external alert delivery and
   production system integration are outside Task 1 scope.
 - Automated tests demonstrate laboratory behavior,

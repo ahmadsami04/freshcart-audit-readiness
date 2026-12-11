@@ -62,7 +62,7 @@ ALERT 3: OFF_HOURS_ADMIN_ACCESS
 Severity: HIGH
 Source IP: 203.0.113.50
 Timestamp: 2026-12-10T23:30:00+00:00
-Description: Successful administrative login outside authorized UTC working hours.
+Description: Successful administrative login outside authorized business working hours (Asia/Karachi).
 Triggering events: 1
 
 Original triggering log lines:

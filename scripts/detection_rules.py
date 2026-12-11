@@ -1,5 +1,6 @@
 from collections import defaultdict, deque
 from datetime import timedelta
+from zoneinfo import ZoneInfo
 
 
 # Detection thresholds
@@ -9,6 +10,7 @@ FAILED_LOGIN_WINDOW = timedelta(minutes=5)
 WEB_SCAN_THRESHOLD = 10
 WEB_SCAN_WINDOW = timedelta(minutes=1)
 
+BUSINESS_TIMEZONE = ZoneInfo("Asia/Karachi")
 ADMIN_START_HOUR = 8
 ADMIN_END_HOUR = 18
 
@@ -117,7 +119,6 @@ def detect_web_scanning(records):
 
 def detect_off_hours_admin(records):
     """Detect successful admin logins outside working hours."""
-
     alerts = []
 
     for record in records:
@@ -130,7 +131,10 @@ def detect_off_hours_admin(records):
         if record["result"] != "accepted":
             continue
 
-        hour = record["timestamp"].hour
+        local_time = record["timestamp"].astimezone(
+            BUSINESS_TIMEZONE
+        )
+        hour = local_time.hour
 
         if not ADMIN_START_HOUR <= hour < ADMIN_END_HOUR:
             alerts.append(
@@ -139,7 +143,8 @@ def detect_off_hours_admin(records):
                     "HIGH",
                     [record],
                     "Successful administrative login "
-                    "outside authorized UTC working hours."
+                    "outside authorized business working hours "
+                    "(Asia/Karachi)."
                 )
             )
 

@@ -179,7 +179,7 @@ def test_web_scan_duplicate_alert_prevention():
 
 # Rule 3: Off-hours administrative access
 
-@pytest.mark.parametrize("hour", [0, 7, 18, 23])
+@pytest.mark.parametrize("hour", [0, 2, 13, 23])
 def test_off_hours_admin_detected(hour):
     record = auth_record(result="accepted")
 
@@ -193,7 +193,7 @@ def test_off_hours_admin_detected(hour):
     assert alerts[0]["raw_lines"] == [record["raw_line"]]
 
 
-@pytest.mark.parametrize("hour", [8, 10, 17])
+@pytest.mark.parametrize("hour", [3, 6, 12])
 def test_working_hours_admin_not_detected(hour):
     record = auth_record(result="accepted")
 
@@ -251,3 +251,19 @@ def test_combined_detection_rules():
     ]
 
     assert all(alert["raw_lines"] for alert in alerts)
+
+def test_off_hours_business_timezone_conversion():
+    record = auth_record(result="accepted")
+
+    # 06:00 UTC = 11:00 Pakistan time.
+    # This must not generate an alert.
+    record["timestamp"] = BASE_TIME.replace(hour=6)
+    assert detect_off_hours_admin([record]) == []
+
+    # 13:00 UTC = 18:00 Pakistan time.
+    # This must generate an off-hours alert.
+    record["timestamp"] = BASE_TIME.replace(hour=13)
+    alerts = detect_off_hours_admin([record])
+
+    assert len(alerts) == 1
+    assert alerts[0]["rule"] == "OFF_HOURS_ADMIN_ACCESS"
