@@ -280,3 +280,162 @@ are simulated. No real people, production systems or
 confidential information are involved.
 
 This project does not establish formal ISO 27001 certification.
+
+---
+
+## Task 2 - Incident Response Runbook and Tabletop Rehearsal
+
+### Overview
+
+Task 2 extends the FreshCart detection pipeline with
+structured incident response procedures, a documented
+tabletop rehearsal and evidence-based runbook improvements.
+
+All exercise activities use simulated laboratory data.
+
+### Incident Response Playbooks
+
+| Playbook | Detection Rule | Severity |
+|---|---|---|
+| [Credential Stuffing](runbook/credential-stuffing.md) | FAILED_LOGIN_BURST | High |
+| [Web Scanning](runbook/web-scanning.md) | HTTP_404_SCANNING | Medium |
+| [Unauthorized Admin Access](runbook/unauthorized-admin-access.md) | OFF_HOURS_ADMIN_ACCESS | High |
+
+Each playbook covers detection, containment, eradication,
+recovery and communication.
+
+### Runbook Documentation
+
+- [Incident Response Framework](runbook/README.md)
+- [Tabletop Rehearsal Report](runbook/tabletop-rehearsal.md)
+- [Incident Response Gap Register](runbook/gap-register.md)
+- [Runbook Change Log](runbook/change-log.md)
+
+### Tabletop Exercise Results
+
+Exercise TT-01 was conducted on 14 December 2026
+using the suspected unauthorized administrative
+access scenario.
+
+| Metric | Result |
+|---|---|
+| Parsed log records | 25 |
+| Rejected records | 0 |
+| Detection alerts | 3 |
+| Automated tests passed | 46 |
+| Preserved log files verified | 2 |
+| Timestamped response decisions | 5 |
+| Identified improvement areas | 4 |
+| Documented corrective procedures | 4 |
+| Updated runbook version | 1.1 |
+
+The exercise independently verified that the suspicious
+administrative login occurred at 04:30 PKT, outside
+the assumed authorized business working hours.
+
+Account compromise was not confirmed.
+
+### Reproducing the Tabletop Exercise
+
+Run the following commands from the repository root
+using Ubuntu or an equivalent Linux environment.
+
+Activate the existing Python virtual environment:
+
+```bash
+source .venv/bin/activate
+```
+
+Run the automated tests:
+
+```bash
+python -m pytest tests/ -q
+```
+
+Execute the detection pipeline:
+
+```bash
+python scripts/run_pipeline.py
+```
+
+Verify the preserved tabletop evidence:
+
+```bash
+sha256sum -c evidence/tabletop/source-hashes.sha256
+```
+
+Identify the triggering authentication event:
+
+```bash
+grep -nF '203.0.113.50' evidence/tabletop/auth.log
+```
+
+Review all preserved authentication records:
+
+```bash
+cat -n evidence/tabletop/auth.log
+```
+
+Independently verify the business-local timestamp:
+
+```bash
+TZ=Asia/Karachi date -d '2026-12-10T23:30:00+00:00' '+%Y-%m-%d %H:%M:%S %Z'
+```
+
+Review the recorded exercise decisions:
+
+```bash
+cat evidence/tabletop/exercise-timeline.txt
+```
+
+To repeat the tabletop, create a separate evidence
+directory and record new UTC timestamps for each
+decision. Do not overwrite the original TT-01 evidence.
+
+Follow the selected playbook, evaluate all five response
+stages, record evidence limitations and document any
+new findings.
+
+### Tabletop Evidence
+
+- [Preserved Authentication Logs](evidence/tabletop/auth.log)
+- [Preserved Web Access Logs](evidence/tabletop/access.log)
+- [Pipeline Execution Output](evidence/tabletop/pipeline-output.txt)
+- [SHA-256 Evidence Hashes](evidence/tabletop/source-hashes.sha256)
+- [Timestamped Decision Timeline](evidence/tabletop/exercise-timeline.txt)
+
+### Post-Rehearsal Improvements
+
+Four corrective procedures were introduced:
+
+1. Maintenance authorization verification.
+2. Alternative privileged activity investigation.
+3. Session containment verification.
+4. Standardized initial triage and timing measurement.
+
+These improvements are documented in the unauthorized
+admin access playbook version 1.1 and linked to the
+corresponding findings in the gap register.
+
+### Limitations
+
+- All systems, accounts and evidence are simulated.
+- Account compromise and root cause remain unconfirmed.
+- Containment, eradication, recovery and communication
+  actions were evaluated as simulated decisions.
+- Additional production logging and authorization
+  capabilities have not been implemented.
+- Revised triage timing requires a future rehearsal.
+- The business timezone remains a client-confirmation
+  requirement.
+
+The exercise demonstrates structured incident response
+decision-making and evidence handling, not verified
+production incident resolution.
+
+### Task 2 Document Control
+
+- Author: Ahmad Sami
+- Completed exercise date: 2026-12-14
+- Runbook version: 1.1
+- Status: Tabletop completed and corrective procedures documented

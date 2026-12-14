@@ -1,0 +1,6 @@
+Exercise started: 2026-12-14T16:21:56Z
+2026-12-14T16:59:44Z | D01 | DETECT | Validated HIGH severity off-hours admin alert against auth.log line 10. Successful login at 04:30 PKT from 203.0.113.50. Suspected unauthorized access; compromise not confirmed.
+2026-12-14T17:02:04Z | D02 | CONTAIN | Recommend temporary restriction of the affected admin account and revocation of suspicious sessions after Incident Lead approval. Verify alternative administrative access first. Simulated decision only; session state unavailable.
+2026-12-14T17:02:20Z | D03 | ERADICATE | Recommend credential reset, token revocation and privileged activity investigation if compromise is suspected. Root cause remains undetermined due to missing activity logs. Simulated decision only.
+2026-12-14T17:02:31Z | D04 | RECOVER | Recommend restoring approved administrative access after identity verification, security checks and a 24-hour monitoring period. Recovery remains unverified. Simulated decision only.
+2026-12-14T17:02:43Z | D05 | COMMUNICATE | Recommend immediate escalation to Incident Lead and coordination with IT Administrator, Business Owner and Compliance Lead. Report suspected unauthorized access and evidence limitations. No real notifications sent.

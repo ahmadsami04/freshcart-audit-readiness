@@ -111,8 +111,15 @@ before production deployment.
 
 ## 11. Document Control
 
-- Version: 1.0
+- Version: 1.1
 - Author: Ahmad Sami
-- Date: 2026-12-13
-- Status: Initial draft, pending tabletop validation
+- Created: 2026-12-13
+- Updated: 2026-12-14
+- Status: Updated following tabletop exercise TT-01
 - Classification: Simulated laboratory documentation
+
+The unauthorized administrative access playbook was
+rehearsed and updated following four documented findings.
+
+The credential stuffing and web scanning playbooks
+remain initial drafts and were not individually rehearsed.

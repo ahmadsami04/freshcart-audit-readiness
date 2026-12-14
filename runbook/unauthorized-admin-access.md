@@ -188,9 +188,118 @@ proposed response actions only.
 No real accounts, networks or production systems are
 affected during this exercise.
 
-## 10. Document Control
+## 10. Post-Rehearsal Corrective Procedures
 
-- Version: 1.0
+The following procedures were introduced after tabletop
+exercise TT-01 on 14 December 2026.
+
+### 10.1 Maintenance Authorization Verification (GAP-01)
+
+1. Request the approved maintenance or change ticket.
+2. Verify the account, system, approved time window
+   and responsible administrator.
+3. Confirm emergency access through a trusted channel.
+4. Record the authorization reference in the incident record.
+5. If authorization cannot be verified, retain the
+   suspected incident classification.
+6. Escalate unresolved authorization to the Incident Lead.
+
+Do not close an alert as legitimate maintenance without
+supporting authorization evidence.
+
+### 10.2 Alternative Activity Investigation (GAP-02)
+
+1. Request available privileged command and audit logs.
+2. Correlate activity with the authentication timestamp,
+   account, source IP and session identifier.
+3. Review available configuration change records.
+4. Request endpoint or system monitoring evidence
+   where available and authorized.
+5. Record unavailable evidence and investigation limitations.
+6. Escalate unresolved activity questions to the Incident Lead.
+
+If supporting activity logs are unavailable, classify
+post-authentication activity and root cause as undetermined.
+
+Absence of activity records does not prove that no
+unauthorized activity occurred.
+
+### 10.3 Session Containment Verification (GAP-03)
+
+1. Identify active sessions associated with the account.
+2. Record session identifiers and relevant timestamps.
+3. Confirm alternative authorized administrative access.
+4. Obtain approval for disruptive containment actions.
+5. Revoke suspicious sessions through approved procedures.
+6. Verify session termination using independent records.
+7. Record the verification evidence and remaining risks.
+
+If session termination cannot be verified, mark
+containment effectiveness as unverified and escalate
+the unresolved risk to the Incident Lead.
+
+Do not declare successful containment without evidence.
+
+### 10.4 Initial Triage Checklist (GAP-04)
+
+Record the following timestamps separately:
+
+- Alert receipt time in UTC.
+- Investigation start time in UTC.
+- Initial validation decision time in UTC.
+- Escalation decision time in UTC.
+- Any interruptions or investigation delays.
+
+Initial triage checklist:
+
+- [ ] Record the alert identifier and severity.
+- [ ] Preserve the exact triggering log line.
+- [ ] Identify the account and source IP.
+- [ ] Verify the UTC and business-local timestamps.
+- [ ] Check available authorization evidence.
+- [ ] Record missing evidence and uncertainty.
+- [ ] Assign an initial incident classification.
+- [ ] Escalate according to severity and risk.
+
+Measure initial review time from alert receipt to the
+initial validation decision.
+
+Measure investigation duration separately from the
+investigation start time.
+
+The proposed High-severity initial review target
+remains 15 minutes.
+
+Record reasons for any delay and reassess timing
+during future tabletop exercises.
+
+### 10.5 Implementation and Verification Boundary
+
+These improvements address procedural weaknesses
+identified during tabletop exercise TT-01.
+
+The updated procedures provide explicit decision paths
+when authorization, activity or session evidence is missing.
+
+Implementation of additional production logging,
+maintenance registers and session management controls
+remains outside the current laboratory scope.
+
+The updated procedures require review against the
+available exercise evidence before final acceptance.
+
+### 10.6 Traceability
+
+- [Tabletop Rehearsal](tabletop-rehearsal.md)
+- [Gap Register](gap-register.md)
+- [Change Log](change-log.md)
+- [Timestamped Decision Timeline](../evidence/tabletop/exercise-timeline.txt)
+
+## 11. Document Control
+
+- Version: 1.1
 - Author: Ahmad Sami
-- Date: 2026-12-13
-- Status: Initial draft, pending tabletop validation
+- Created: 2026-12-13
+- Updated: 2026-12-14
+- Status: Updated following tabletop exercise TT-01
+- Related findings: GAP-01, GAP-02, GAP-03, GAP-04
