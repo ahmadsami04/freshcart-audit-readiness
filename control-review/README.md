@@ -9,6 +9,8 @@ This review evaluates selected security capabilities within the FreshCart labora
 - ISO/IEC 27001:2022 Annex A
 - NIST Cybersecurity Framework 2.0
 
+Framework mappings represent proposed analytical relationships.
+
 ## 3. Assessment Results
 
 | Status | Controls | Percentage |
@@ -18,38 +20,49 @@ This review evaluates selected security capabilities within the FreshCart labora
 | Gap | 4 | 30.77% |
 | Total | 13 | 100% |
 
-The results represent assessed laboratory capabilities and do not establish production effectiveness or framework compliance.
+## 4. Validation Results
 
-## 4. Evidence and Deliverables
+Review date: 2026-12-18
+
+- Parser tests: 18 passed.
+- Detection tests: 28 passed.
+- Evidence integrity: Both SHA-256 checks passed.
+- Evidence references: All 20 IDs covered.
+- Control ratings: All 13 reviewed.
+- Rating justifications: All 13 documented.
+- Markdown and CSV consistency: Verified.
+- Corrective procedure traceability: Confirmed.
+
+## 5. Evidence and Deliverables
 
 | Document | Purpose |
 |---|---|
 | [Assessment Methodology](assessment-methodology.md) | Assessment criteria and scope |
 | [Evidence Register](evidence-register.md) | Inventory of 20 evidence references |
-| [Control Matrix](control-matrix.md) | Assessment of 13 security capabilities |
+| [Control Matrix](control-matrix.md) | Assessment ratings and justifications |
 | [CSV Control Matrix](control-matrix.csv) | Structured assessment data |
 | [Remediation Plan](remediation-plan.md) | Eight proposed corrective actions |
 
-## 5. Remediation Summary
+## 6. Remediation Summary
 
 - High priority: 5 actions
 - Medium priority: 3 actions
 - Total open actions: 8
 
-Remediation owners and target periods are proposed planning assumptions.
+Owners and target periods are proposed planning assumptions. Technical remediation remains unverified.
 
-## 6. Assessment Limitations
+## 7. Assessment Limitations
 
 - Assessment is limited to the laboratory environment.
 - Production control effectiveness remains unverified.
-- Simulated response decisions are not executed production actions.
-- Framework mappings do not establish certification compliance.
-- Control ratings remain subject to substantive evidence review.
+- Simulated decisions are not executed production actions.
+- Framework mappings remain provisional pending independent verification.
+- Results do not establish certification compliance.
 
-## 7. Document Control
+## 8. Document Control
 
-- Version: 1.0
+- Version: 1.1
 - Author: Ahmad Sami
-- Date: 2026-12-17
+- Date: 2026-12-18
 - Evidence baseline: Git commit 993f6a7
-- Status: Draft control effectiveness review
+- Status: Laboratory assessment reviewed; framework mappings provisional
