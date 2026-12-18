@@ -439,3 +439,67 @@ production incident resolution.
 - Completed exercise date: 2026-12-14
 - Runbook version: 1.1
 - Status: Tabletop completed and corrective procedures documented
+
+## Task 3 - Control Effectiveness Assessment
+
+### Overview
+
+The assessment evaluates 15 security capabilities mapped to selected ISO/IEC 27001:2022 Annex A controls and NIST CSF 2.0 outcomes.
+
+### Assessment Results
+
+| Rating | Controls |
+|---|---:|
+| Effective | 5 |
+| Partial | 6 |
+| Gap | 4 |
+| Total | 15 |
+
+The assessment contains 23 evidence references and 10 proposed remediation actions, including owners, priorities and due dates.
+
+### Deliverables
+
+- [Control Review](control-review/README.md)
+- [Assessment Methodology](control-review/assessment-methodology.md)
+- [Control Matrix](control-review/control-matrix.md)
+- [CSV Control Matrix](control-review/control-matrix.csv)
+- [Evidence Register](control-review/evidence-register.md)
+- [Remediation Plan](control-review/remediation-plan.md)
+
+### Reproducing and Verifying Evidence
+
+Follow the environment setup and tabletop reproduction instructions documented in Task 2.
+
+From the repository root, run:
+
+```bash
+python3 -m pytest -q
+python3 scripts/run_pipeline.py
+sha256sum -c evidence/tabletop/source-hashes.sha256
+```
+
+Expected laboratory results:
+
+- 46 automated tests passed.
+- 25 simulated records parsed.
+- Three detection alerts generated.
+- Both preserved log files pass integrity verification.
+
+Review the evidence register for specific file references, line ranges and automated test names.
+
+Preserve original tabletop evidence when reproducing laboratory results. Do not overwrite historical exercise records.
+
+### Assessment Limitations
+
+- Results apply only to the simulated laboratory environment.
+- The 15 assessed capabilities cover 11 distinct ISO Annex A references.
+- Framework mappings remain provisional.
+- Production effectiveness and certification compliance are not established.
+- All 10 proposed remediation actions remain open.
+
+### Document Control
+
+- Version: 1.2
+- Author: Ahmad Sami
+- Date: 2026-12-18
+- Status: Laboratory control assessment reviewed

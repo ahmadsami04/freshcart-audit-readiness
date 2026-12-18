@@ -32,6 +32,9 @@ laboratory and its documented tabletop exercise.
 | EV-18 | [Tabletop report](../runbook/tabletop-rehearsal.md#L39-L58) | Lines 39-58 | Laboratory execution and integrity results |
 | EV-19 | [Tabletop report](../runbook/tabletop-rehearsal.md#L202-L220) | Lines 202-220 | Unverified response capabilities |
 | EV-20 | [Detection tests](../tests/test_detection_rules.py) | test_combined_detection_rules | Combined detection engine verification |
+| EV-21 | [Gap register](../runbook/gap-register.md#L143-L159) | Lines 143-159 | Incident learning and corrective procedure traceability |
+| EV-22 | [Tabletop report](../runbook/tabletop-rehearsal.md#L180-L190) | Lines 180-190 | Incident communication and escalation decision |
+| EV-23 | [Runbook roles](../runbook/README.md#L46-L58) | Lines 46-58 | Documented security roles and responsibilities in the simulated environment |
 
 ## 3. Evidence Reliability
 

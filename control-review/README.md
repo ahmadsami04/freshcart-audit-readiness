@@ -15,10 +15,10 @@ Framework mappings represent proposed analytical relationships.
 
 | Status | Controls | Percentage |
 |---|---:|---:|
-| Effective | 5 | 38.46% |
-| Partial | 4 | 30.77% |
-| Gap | 4 | 30.77% |
-| Total | 13 | 100% |
+| Effective | 5 | 33.33% |
+| Partial | 6 | 40.00% |
+| Gap | 4 | 26.67% |
+| Total | 15 | 100% |
 
 ## 4. Validation Results
 
@@ -27,9 +27,9 @@ Review date: 2026-12-18
 - Parser tests: 18 passed.
 - Detection tests: 28 passed.
 - Evidence integrity: Both SHA-256 checks passed.
-- Evidence references: All 20 IDs covered.
-- Control ratings: All 13 reviewed.
-- Rating justifications: All 13 documented.
+- Evidence references: All 23 IDs covered.
+- Control ratings: All 15 reviewed.
+- Rating justifications: All 15 documented.
 - Markdown and CSV consistency: Verified.
 - Corrective procedure traceability: Confirmed.
 
@@ -38,16 +38,16 @@ Review date: 2026-12-18
 | Document | Purpose |
 |---|---|
 | [Assessment Methodology](assessment-methodology.md) | Assessment criteria and scope |
-| [Evidence Register](evidence-register.md) | Inventory of 20 evidence references |
+| [Evidence Register](evidence-register.md) | Inventory of 23 evidence references |
 | [Control Matrix](control-matrix.md) | Assessment ratings and justifications |
 | [CSV Control Matrix](control-matrix.csv) | Structured assessment data |
-| [Remediation Plan](remediation-plan.md) | Eight proposed corrective actions |
+| [Remediation Plan](remediation-plan.md) | Ten proposed corrective actions |
 
 ## 6. Remediation Summary
 
 - High priority: 5 actions
-- Medium priority: 3 actions
-- Total open actions: 8
+- Medium priority: 5 actions
+- Total open actions: 10
 
 Owners and target periods are proposed planning assumptions. Technical remediation remains unverified.
 
@@ -61,7 +61,7 @@ Owners and target periods are proposed planning assumptions. Technical remediati
 
 ## 8. Document Control
 
-- Version: 1.1
+- Version: 1.2
 - Author: Ahmad Sami
 - Date: 2026-12-18
 - Evidence baseline: Git commit 993f6a7
