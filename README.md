@@ -1,5 +1,23 @@
 # FreshCart Grocers - Audit Readiness Capstone
 
+## Task 4 - Board-Level Reporting
+
+### Report Deliverables
+
+- [Executive Summary (PDF)](board-report/executive-summary.pdf)
+- [Executive Summary (Markdown)](board-report/executive-summary.md)
+- [Detailed Audit-Readiness Report](board-report/audit-readiness-report.md)
+
+### How the Reports Were Developed
+
+- Task 1: Security monitoring results and automated testing evidence.
+- Task 2: Incident response tabletop findings and identified procedural gaps.
+- Task 3: Control effectiveness ratings, cited evidence and prioritized remediation actions.
+
+The reports consolidate these findings into a board-level readiness assessment, three priority business risks and management recommendations.
+
+The executive summary is two A4 pages.
+
 ## 1. Project Overview
 
 This project is part of the Ezitech Cybersecurity Internship.
