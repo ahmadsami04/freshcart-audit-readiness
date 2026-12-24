@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FreshCart cybersecurity audit-readiness capstone by Ahmad Sami.">
+    <title>FreshCart | Security Audit Readiness</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-icon">FC</span>
+            <div>
+                <h2>FreshCart</h2>
+                <small>Security Operations</small>
+            </div>
+        </div>
+
+        <nav aria-label="Main navigation">
+            <a href="#overview">01 · Overview</a>
+            <a href="#detection">02 · Detection Pipeline</a>
+            <a href="#runbook">03 · Incident Response</a>
+            <a href="#controls">04 · Control Review</a>
+            <a href="#reports">05 · Board Report</a>
+            <a href="#evidence">06 · Evidence Gallery</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>Cybersecurity Capstone</p>
+            <small>Ahmad Sami · 2026</small>
+        </div>
+    </aside>
+
+    <main>
+        <header class="topbar">
+            <span>SECURITY / AUDIT READINESS</span>
+            <a href="https://github.com/ahmadsami04/freshcart-audit-readiness" target="_blank"
+                rel="noopener noreferrer">
+                View GitHub Repository
+            </a>
+        </header>
+
+        <section id="overview" class="hero">
+            <span class="eyebrow">CYBERSECURITY PORTFOLIO</span>
+            <h1>FreshCart Grocers<br>Audit Readiness</h1>
+            <p>
+                An evidence-driven cybersecurity capstone
+                combining automated threat detection,
+                incident response, control assessment
+                and board-level risk reporting.
+            </p>
+            <span class="lab-label">Simulated Laboratory Environment</span>
+
+            <div class="hero-actions">
+                <a class="button" href="#detection">Explore Project</a>
+                <a class="button secondary" href="#reports">Board Report</a>
+            </div>
+        </section>
+
+        <div class="metrics">
+            <article class="metric">
+                <span>Automated Tests Passed</span>
+                <strong>46</strong>
+                <small>Regression verified</small>
+            </article>
+
+            <article class="metric">
+                <span>Security Controls</span>
+                <strong>15</strong>
+                <small>ISO 27001 / NIST CSF</small>
+            </article>
+
+            <article class="metric">
+                <span>Detection Alerts</span>
+                <strong>03</strong>
+                <small>2 High · 1 Medium</small>
+            </article>
+
+            <article class="metric">
+                <span>Response Playbooks</span>
+                <strong>03</strong>
+                <small>One tabletop rehearsed</small>
+            </article>
+        </div>
+
+        <section id="detection" class="panel">
+            <span class="eyebrow">TASK 01</span>
+            <h2>Security Detection Pipeline</h2>
+            <p>
+                A Python-based pipeline generates simulated logs,
+                validates records and identifies suspicious activity.
+            </p>
+
+            <div class="pipeline">
+                <div>Log Generation</div>
+                <span>→</span>
+                <div>Log Parsing</div>
+                <span>→</span>
+                <div>Detection Rules</div>
+                <span>→</span>
+                <div>Evidence Output</div>
+            </div>
+
+            <div class="alert-list">
+                <article class="alert">
+                    <span class="severity high">HIGH</span>
+                    <div>
+                        <h3>Failed Login Burst</h3>
+                        <p>Five failed logins within five minutes.</p>
+                    </div>
+                </article>
+
+                <article class="alert">
+                    <span class="severity medium">MEDIUM</span>
+                    <div>
+                        <h3>HTTP 404 Scanning</h3>
+                        <p>Ten HTTP 404 responses within sixty seconds.</p>
+                    </div>
+                </article>
+
+                <article class="alert">
+                    <span class="severity high">HIGH</span>
+                    <div>
+                        <h3>Off-Hours Admin Access</h3>
+                        <p>Successful admin login outside business hours.</p>
+                    </div>
+                </article>
+            </div>
+
+            <pre class="terminal"><code>FRESHCART PIPELINE EXECUTION SUMMARY
+
+Total parsed records: 25
+Rejected log lines:   0
+Detection rules:      3
+Total alerts:         3
+High severity:        2
+Medium severity:      1
+
+PIPELINE COMPLETED SUCCESSFULLY</code></pre>
+
+            <a class="text-link"
+                href="https://github.com/ahmadsami04/freshcart-audit-readiness/blob/main/evidence/tabletop/pipeline-output.txt">
+                View original pipeline output
+            </a>
+        </section>
+
+        <section id="runbook" class="panel">
+            <span class="eyebrow">TASK 02</span>
+            <h2>Incident Response Runbook</h2>
+            <p>
+                Three playbooks covering detection, containment,
+                eradication, recovery and communication.
+            </p>
+
+            <div class="document-grid">
+                <article class="document">
+                    <h3>Credential Stuffing</h3>
+                    <p>Authentication abuse investigation.</p>
+                    <a
+                        href="https://github.com/ahmadsami04/freshcart-audit-readiness/blob/main/runbook/credential-stuffing.md">
+                        Read playbook
+                    </a>
+                </article>
+
+                <article class="document">
+                    <h3>Web Scanning</h3>
+                    <p>Suspicious web activity response.</p>
+                    <a
+                        href="https://github.com/ahmadsami04/freshcart-audit-readiness/blob/main/runbook/web-scanning.md">
+                        Read playbook
+                    </a>
+                </article>
+
+                <article class="document">
+                    <h3>Admin Access</h3>
+                    <p>Privileged authentication investigation.</p>
+                    <a
+                        href="https://github.com/ahmadsami04/freshcart-audit-readiness/blob/main/runbook/unauthorized-admin-access.md">
+                        Read playbook
+                    </a>
+                </article>
+            </div>
+
+            <h3>Tabletop Exercise TT-01</h3>
+            <div class="mini-metrics">
+                <div><strong>5</strong> Response decisions</div>
+                <div><strong>4</strong> Identified gaps</div>
+                <div><strong>4</strong> Corrective procedures</div>
+            </div>
+
+            <p>
+                The off-hours admin access scenario was rehearsed.
+                Production containment and recovery were simulated,
+                not executed.
+            </p>
+
+            <a class="text-link"
+                href="https://github.com/ahmadsami04/freshcart-audit-readiness/blob/main/runbook/tabletop-rehearsal.md">
+                View tabletop report
+            </a>
+        </section>
+
+        <section id="controls" class="panel">
+            <span class="eyebrow">TASK 03</span>
+            <h2>Control Effectiveness Review</h2>
+            <p>
+                Fifteen assessed security capabilities mapped
+                to ISO/IEC 27001:2022 Annex A and NIST CSF 2.0.
+            </p>
+
+            <div class="assessment">
+                <div class="donut" role="img" aria-label="5 effective, 6 partial, 4 gaps">
+                    <div class="donut-center">
+                        <strong>15</strong>
+                        <span>Controls</span>
+                    </div>
+                </div>
+
+                <div class="legend">
+                    <div><i class="dot effective"></i> Effective
+                        <strong>5 / 33.3%</strong>
+                    </div>
+                    <div><i class="dot partial"></i> Partial
+                        <strong>6 / 40.0%</strong>
+                    </div>
+                    <div><i class="dot gap"></i> Gap
+                        <strong>4 / 26.7%</strong>
+                    </div>
+                </div>
+            </div>
+
+            <p class="notice">
+                Ratings apply to assessed laboratory capabilities,
+                not full production compliance or certification.
+            </p>
+
+            <div class="link-group">
+                <a class="button"
+                    href="https://github.com/ahmadsami04/freshcart-audit-readiness/blob/main/control-review/control-matrix.md">
+                    Control Matrix
+                </a>
+                <a class="button secondary"
+                    href="https://github.com/ahmadsami04/freshcart-audit-readiness/blob/main/control-review/remediation-plan.md">
+                    Remediation Plan
+                </a>
+                <a class="button secondary"
+                    href="https://github.com/ahmadsami04/freshcart-audit-readiness/blob/main/control-review/evidence-register.md">
+                    Evidence Register
+                </a>
+            </div>
+        </section>
+
+        <section id="reports" class="panel">
+            <span class="eyebrow">TASK 04</span>
+            <h2>Board-Level Reporting</h2>
+            <p>
+                Executive reporting that translates technical
+                security evidence into business risks,
+                remediation priorities and management decisions.
+            </p>
+
+            <div class="document-grid">
+                <article class="document">
+                    <span class="file-type">PDF DOCUMENT</span>
+                    <h3>Executive Summary</h3>
+                    <p>Management-focused security assessment.</p>
+                    <a
+                        href="https://github.com/ahmadsami04/freshcart-audit-readiness/blob/main/board-report/executive-summary.pdf">
+                        View PDF
+                    </a>
+                </article>
+
+                <article class="document">
+                    <span class="file-type">AUDIT REPORT</span>
+                    <h3>Audit-Readiness Report</h3>
+                    <p>Detailed findings, limitations and recommendations.</p>
+                    <a
+                        href="https://github.com/ahmadsami04/freshcart-audit-readiness/blob/main/board-report/audit-readiness-report.md">
+                        Read report
+                    </a>
+                </article>
+            </div>
+        </section>
+
+        <section id="evidence" class="panel">
+            <span class="eyebrow">TASK 05</span>
+            <h2>Evidence Gallery</h2>
+            <p>
+                Laboratory execution and documentation evidence.
+            </p>
+
+            <div class="gallery">
+                <article class="document">
+                    <div class="image-placeholder">01</div>
+                    <h3>Pipeline Execution</h3>
+                    <p>Screenshot pending.</p>
+                </article>
+
+                <article class="document">
+                    <div class="image-placeholder">02</div>
+                    <h3>Incident Runbook</h3>
+                    <p>Screenshot pending.</p>
+                </article>
+
+                <article class="document">
+                    <div class="image-placeholder">03</div>
+                    <h3>Control Matrix</h3>
+                    <p>Screenshot pending.</p>
+                </article>
+
+                <article class="document">
+                    <div class="image-placeholder">04</div>
+                    <h3>Board Report</h3>
+                    <p>Screenshot pending.</p>
+                </article>
+            </div>
+
+            <h3>Project Walkthrough</h3>
+            <p>Walkthrough recording pending.</p>
+        </section>
+
+        <footer>
+            <h3>FreshCart Audit Readiness</h3>
+            <p>Developed by Ahmad Sami · Cybersecurity Capstone 2026</p>
+            <p>All systems, logs and incidents are simulated.</p>
+            <a href="https://github.com/ahmadsami04/freshcart-audit-readiness">
+                Source Repository &amp; Documentation
+            </a>
+        </footer>
+    </main>
+
+</body>
+
+</html>
