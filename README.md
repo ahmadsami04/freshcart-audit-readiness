@@ -561,3 +561,95 @@ The assessment remains limited to a simulated laboratory environment and does no
 - Author: Ahmad Sami
 - Date: 2026-12-21
 - Status: Prepared for management review
+
+---
+
+## Task 5 - Publication and Project Handover
+
+### Live Portfolio
+
+The complete FreshCart cybersecurity audit-readiness
+package is published using GitHub Pages.
+
+Live website:
+
+https://ahmadsami04.github.io/freshcart-audit-readiness/
+
+The website presents:
+
+- Project overview and laboratory metrics.
+- Security detection pipeline.
+- Incident response playbooks and tabletop rehearsal.
+- Control effectiveness assessment.
+- Board-level executive summary and audit report.
+- Evidence screenshots.
+
+### Evidence Screenshots
+
+#### Detection Pipeline
+
+![Pipeline Execution](docs/assets/screenshots/pipeline.png)
+
+#### Incident Response Runbook
+
+![Incident Response Runbook](docs/assets/screenshots/runbook.png)
+
+#### Control Effectiveness Matrix
+
+![Control Matrix](docs/assets/screenshots/control-matrix.png)
+
+#### Board-Level Executive Summary
+
+![Board Report](docs/assets/screenshots/board-report.png)
+
+### Technical Decisions and Trade-offs
+
+| Decision | Reason | Trade-off |
+|---|---|---|
+| Python detection pipeline | Simple, reproducible implementation | Limited compared with enterprise SIEM platforms |
+| Simulated laboratory logs | Safe and repeatable security testing | Cannot represent every production scenario |
+| Threshold-based detection | Transparent and explainable alerts | Requires tuning against representative traffic |
+| Asia/Karachi business timezone | Explicit and consistent working-hours evaluation | Requires confirmation before production deployment |
+| SHA-256 evidence hashing | Reproducible integrity verification | Does not independently establish evidence authenticity |
+| Markdown and CSV documentation | Portable, readable and version-controlled | Less automation than enterprise GRC platforms |
+| Static HTML, CSS and JavaScript | Lightweight portfolio without backend dependencies | Dashboard metrics are manually maintained |
+| GitHub Pages | Free and publicly accessible hosting | Unsuitable for confidential production evidence |
+
+### Run the Portfolio Locally
+
+From the repository root, execute:
+
+```bash
+python -m http.server 8000 --bind 127.0.0.1 --directory docs
+```
+
+Open http://localhost:8000 in your browser.
+
+### Project Walkthrough
+
+Walkthrough recording pending.
+
+### Final Assessment Position
+
+The laboratory demonstrates:
+
+- 46 passing automated tests.
+- 25 successfully parsed simulated log records.
+- Three security detection alerts.
+- Three incident response playbooks.
+- One completed tabletop rehearsal.
+- Fifteen assessed security capabilities.
+- Five Effective, six Partial and four Gap ratings.
+
+Further remediation and production verification are
+required before certification readiness can be established.
+
+All systems, incidents and evidence are simulated.
+
+### Project Author
+
+Ahmad Sami
+
+Cybersecurity Internship - Ezitech Software House
+
+December 2026
