@@ -1,5 +1,57 @@
 # FreshCart Grocers - Audit Readiness Capstone
 
+![Python](https://img.shields.io/badge/Python-3.12-blue)
+![Tests](https://img.shields.io/badge/Tests-46%20Passed-brightgreen)
+![Controls](https://img.shields.io/badge/Controls-15-blue)
+![Environment](https://img.shields.io/badge/Environment-Simulated-orange)
+![Hosting](https://img.shields.io/badge/Hosting-GitHub%20Pages-success)
+
+An evidence-driven cybersecurity capstone developed
+by Ahmad Sami during the Ezitech Cybersecurity Internship.
+
+The project integrates automated security detection,
+incident response, control effectiveness assessment
+and board-level risk reporting.
+
+## Live Portfolio
+
+[Explore the FreshCart Cybersecurity Dashboard](https://ahmadsami04.github.io/freshcart-audit-readiness/)
+
+## Project Highlights
+
+| Metric | Result |
+|---|---:|
+| Automated tests passed | 46 |
+| Simulated records processed | 25 |
+| Rejected log records | 0 |
+| Security detection alerts | 3 |
+| Incident response playbooks | 3 |
+| Tabletop exercises completed | 1 |
+| Security capabilities assessed | 15 |
+| Effective controls | 5 |
+| Partial controls | 6 |
+| Control gaps | 4 |
+
+## Project Deliverables
+
+| Task | Deliverable | Resources |
+|---|---|---|
+| 01 | Security Detection Pipeline | [Source Code](scripts/) · [Tests](tests/) · [Execution Evidence](evidence/pipeline-output.txt) |
+| 02 | Incident Response Runbook | [Runbook](runbook/README.md) · [Tabletop Report](runbook/tabletop-rehearsal.md) |
+| 03 | Control Effectiveness Assessment | [Control Matrix](control-review/control-matrix.md) · [Remediation Plan](control-review/remediation-plan.md) |
+| 04 | Board-Level Reporting | [Executive Summary](board-report/executive-summary.pdf) · [Audit Report](board-report/audit-readiness-report.md) |
+| 05 | Publication and Handover | [Live Website](https://ahmadsami04.github.io/freshcart-audit-readiness/) · [Publication Documentation](#task-5---publication-and-project-handover) |
+
+## Assessment Scope
+
+All systems, accounts, incidents and logs are simulated.
+
+The project demonstrates laboratory security capabilities
+and does not establish production compliance or
+ISO 27001 certification readiness.
+
+---
+
 ## Task 4 - Board-Level Reporting
 
 ### Report Deliverables
