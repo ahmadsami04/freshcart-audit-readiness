@@ -679,7 +679,7 @@ Open http://localhost:8000 in your browser.
 
 ### Project Walkthrough
 
-Walkthrough recording pending.
+[Watch the Project Walkthrough (2:45)](https://youtu.be/9zcFcP5w8XE)
 
 ### Final Assessment Position
 
